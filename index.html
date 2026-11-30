@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ECHOCHECK — Voice. Verify. Trust.</title>
+    <style>
+      :root {
+        --ink: #202124;
+        --red: #b7193f;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fff;
+        font:
+          15px/1.6 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid #20212428;
+        background: white;
+        border-radius: 9px;
+        padding: 10px 16px;
+        font-weight: 600;
+      }
+      button:hover {
+        border-color: var(--red);
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      button.primary {
+        background: var(--red);
+        color: white;
+        border-color: var(--red);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(37px, 5vw, 67px);
+        line-height: 1.03;
+        letter-spacing: -0.055em;
+      }
+      h2 {
+        font-size: 30px;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      small,
+      .muted {
+        opacity: 0.7;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 245px 1fr;
+        min-height: 100vh;
+      }
+      aside {
+        border-right: 1px solid #20212420;
+        padding: 28px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        letter-spacing: -0.04em;
+        font-weight: 800;
+      }
+      .mark {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: white;
+        border-radius: 10px;
+      }
+      .mark svg {
+        width: 25px;
+        height: 25px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .nav {
+        display: grid;
+        gap: 5px;
+      }
+      .nav button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        border: 0;
+        font-weight: 500;
+        padding: 12px;
+      }
+      .nav button.active {
+        background: #b7193f0d;
+        color: var(--red);
+        font-weight: 700;
+      }
+      .asidefoot {
+        margin-top: auto;
+        border-top: 1px solid #20212420;
+        padding-top: 18px;
+        font-size: 12px;
+      }
+      .main {
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 38px;
+        border-bottom: 1px solid #20212420;
+        gap: 12px;
+      }
+      .headerRight {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-right: 6px;
+      }
+      .content {
+        max-width: 1200px;
+        padding: 38px;
+        margin: auto;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        align-items: center;
+        background: var(--ink);
+        color: white;
+        border-radius: 18px;
+        padding: 44px;
+        overflow: hidden;
+      }
+      .hero p {
+        max-width: 480px;
+        margin: 20px 0 26px;
+        opacity: 0.8;
+      }
+      .hero h1 span {
+        color: #fff;
+        text-decoration: underline;
+        text-decoration-color: var(--red);
+        text-underline-offset: 8px;
+        text-decoration-thickness: 4px;
+      }
+      .heroArt {
+        min-height: 225px;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .ring {
+        border: 1px solid #ffffff35;
+        border-radius: 50%;
+        width: 240px;
+        height: 240px;
+        display: grid;
+        place-items: center;
+      }
+      .ring2 {
+        width: 185px;
+        height: 185px;
+        border: 1px solid #ffffff45;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .micBig {
+        width: 114px;
+        height: 114px;
+        border-radius: 50%;
+        background: var(--red);
+        display: grid;
+        place-items: center;
+        color: white;
+      }
+      .micBig svg {
+        width: 50px;
+        height: 50px;
+      }
+      .wave {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+        height: 62px;
+      }
+      .wave i {
+        width: 4px;
+        border-radius: 5px;
+        background: var(--red);
+        height: var(--h);
+      }
+      .recording .wave i {
+        animation: wave 0.7s infinite alternate;
+        animation-delay: var(--d);
+      }
+      @keyframes wave {
+        to {
+          transform: scaleY(0.25);
+        }
+      }
+      .section {
+        margin-top: 30px;
+      }
+      .sectionHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card {
+        border: 1px solid #20212425;
+        border-radius: 13px;
+        padding: 22px;
+        background: white;
+      }
+      .card p {
+        margin-top: 8px;
+      }
+      .stepnum {
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        margin-bottom: 18px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+      }
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .toolbar.end {
+        justify-content: flex-end;
+      }
+      .label {
+        display: block;
+        font-weight: 700;
+        font-size: 13px;
+        margin: 12px 0 6px;
+      }
+      textarea,
+      input,
+      select {
+        border: 1px solid #20212435;
+        border-radius: 8px;
+        background: white;
+        padding: 11px;
+        max-width: 100%;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 120px;
+      }
+      input[type="text"] {
+        width: 100%;
+      }
+      .recordPanel {
+        text-align: center;
+        padding: 35px 18px;
+      }
+      .recordPanel .micBig {
+        margin: 20px auto;
+        border: 0;
+      }
+      .recordPanel .toolbar {
+        justify-content: center;
+      }
+      .progress {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 26px;
+        flex-wrap: wrap;
+      }
+      .progress span {
+        flex: 1;
+        min-width: 100px;
+        border-top: 3px solid #20212425;
+        padding-top: 9px;
+        font-size: 12px;
+      }
+      .progress .current {
+        border-color: var(--red);
+        color: var(--red);
+        font-weight: 700;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #20212425;
+        border-radius: 30px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .pill.alert {
+        color: var(--red);
+        border-color: var(--red);
+      }
+      .field {
+        border-bottom: 1px solid #20212420;
+        padding: 15px 0;
+      }
+      .field:last-child {
+        border-bottom: 0;
+      }
+      .fieldTop {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+      .field .toolbar {
+        margin-top: 10px;
+      }
+      .field input {
+        margin: 8px 0;
+      }
+      .notice {
+        border-left: 3px solid var(--red);
+        padding: 12px 16px;
+        background: #b7193f08;
+        font-size: 13px;
+      }
+      .transcript {
+        white-space: pre-wrap;
+        font-size: 18px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+      }
+      .transcript mark {
+        background: #b7193f14;
+        color: var(--red);
+        padding: 2px;
+        border-bottom: 1px solid var(--red);
+      }
+      .empty {
+        padding: 26px;
+        text-align: center;
+        border: 1px dashed #20212435;
+        border-radius: 12px;
+      }
+      .stats {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .historyRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #20212420;
+        padding: 15px 0;
+      }
+      .historyRow:last-child {
+        border: 0;
+      }
+      .historyRow p {
+        overflow-wrap: anywhere;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        background: var(--ink);
+        color: white;
+        padding: 13px 20px;
+        border-radius: 8px;
+        max-width: 90vw;
+        z-index: 10;
+      }
+      .mobileBrand {
+        display: none;
+      }
+      footer {
+        padding: 20px 38px;
+        border-top: 1px solid #20212420;
+        font-size: 12px;
+      }
+      .checkline {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      audio {
+        width: 100%;
+      }
+      .resultHero {
+        padding: 27px;
+        border: 1px solid #20212425;
+        border-radius: 14px;
+        margin-bottom: 20px;
+      }
+      .resultHero h2 {
+        margin: 12px 0;
+      }
+      .settingsRow {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #20212420;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          position: static;
+          height: auto;
+          padding: 12px 18px;
+          gap: 12px;
+          border-right: 0;
+          border-bottom: 1px solid #20212420;
+        }
+        .nav {
+          display: flex;
+          overflow: auto;
+        }
+        .nav button {
+          white-space: nowrap;
+          padding: 9px;
+        }
+        .asidefoot,
+        .navLabel {
+          display: none;
+        }
+        header {
+          padding: 14px 18px;
+        }
+        .content {
+          padding: 22px 18px;
+        }
+        .hero {
+          padding: 28px;
+          grid-template-columns: 1fr;
+        }
+        .heroArt {
+          display: none;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        footer {
+          padding: 18px;
+        }
+      }
+      @media (max-width: 480px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .headerRight .status {
+          display: none;
+        }
+        .card {
+          padding: 17px;
+        }
+        .hero {
+          padding: 25px;
+        }
+        .hero h1 {
+          font-size: 43px;
+        }
+        .historyRow {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .settingsRow {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="logo">
+          <span class="mark" id="logoIcon"></span>ECHOCHECK
+        </div>
+        <div>
+          <div class="eyebrow muted navLabel" style="padding: 0 12px 12px">
+            Workspace
+          </div>
+          <nav class="nav" id="nav"></nav>
+        </div>
+        <div class="asidefoot">
+          <b>Voice. Verify. Trust.</b>
+          <p class="muted">Everyday access, designed around you.</p>
+        </div>
+      </aside>
+      <div class="main">
+        <header>
+          <div>
+            <span class="eyebrow muted">ECHOCHECK / </span
+            ><b id="crumb">Overview</b>
+          </div>
+          <div class="headerRight">
+            <span class="status"
+              ><span class="dot"></span>Prototype workspace</span
+            ><select id="language" aria-label="Recognition language">
+              <option value="en-IN">English</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="mix">Tanglish</option>
+            </select>
+          </div>
+        </header>
+        <main class="content" id="app"></main>
+        <footer>
+          ECHOCHECK &nbsp; / &nbsp; User-controlled voice verification. No
+          automatic external actions.
+        </footer>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+      const paths = {
+        logo: '<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/><path d="m15 19 2 2 5-5"/>',
+        home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',
+        mic: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>',
+        history: '<path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5M12 7v5l4 2"/>',
+        settings:
+          '<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3M16 8l3-3"/>',
+        chart: '<path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/>',
+        check: '<path d="m4 12 5 5L20 6"/>',
+        shield:
+          '<path d="m12 2 9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/>',
+        arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+        stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+      };
+      const icon = (n) =>
+        `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.check}</svg>`;
+      $("#logoIcon").innerHTML = icon("logo");
+      let page = "home",
+        lang = localStorage.getItem("ecLang") || "en-IN",
+        history = load("ecHistory", []),
+        vocab = load("ecVocab", []),
+        saveHistory = load("ecSave", true),
+        session = null,
+        recognition = null,
+        recording = false,
+        recorder = null,
+        audioUrl = "",
+        stream = null,
+        epoch = 0,
+        restartTimer = null,
+        recordingTimer = null,
+        recordingStarted = null,
+        analyser = null,
+        analyserFrame = null,
+        clarifyIndex = 0;
+      function load(k, d) {
+        try {
+          return JSON.parse(localStorage.getItem(k)) ?? d;
+        } catch {
+          return d;
+        }
+      }
+      function persist() {
+        localStorage.setItem("ecHistory", JSON.stringify(history));
+        localStorage.setItem("ecVocab", JSON.stringify(vocab));
+        localStorage.setItem("ecSave", JSON.stringify(saveHistory));
+      }
+      $("#language").value = lang;
+      $("#language").onchange = (e) => {
+        lang = e.target.value;
+        localStorage.setItem("ecLang", lang);
+      };
+      const navs = [
+        ["home", "Overview", "home"],
+        ["capture", "New verification", "mic"],
+        ["history", "History", "history"],
+        ["metrics", "Evaluation", "chart"],
+        ["settings", "Settings & privacy", "settings"],
+      ];
+      function toast(t) {
+        $("#toast").textContent = t;
+        $("#toast").classList.remove("hidden");
+        setTimeout(() => $("#toast").classList.add("hidden"), 3500);
+      }
+      function go(p) {
+        if (recording) stopVoice();
+        page = p;
+        render();
+        window.scrollTo(0, 0);
+      }
+      function fresh() {
+        epoch++;
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = "";
+        session = {
+          id: Date.now().toString(36),
+          original: "",
+          fields: [],
+          alts: [],
+          confidence: null,
+          source: "manual",
+          language: lang,
+          corrections: [],
+          created: new Date().toISOString(),
+        };
+        go("capture");
+      }
+      function btn(t, fn, cls = "") {
+        return `<button class="${cls}" onclick="${fn}">${t}</button>`;
+      }
+      function wave() {
+        return `<div class="wave" aria-hidden="true">${Array.from({ length: 27 }, (_, i) => `<i style="--h:${12 + Math.round(42 * Math.abs(Math.sin(i * 1.73)) * Math.sin(((i + 1) / 28) * Math.PI))}px;--d:${i * 0.045}s"></i>`).join("")}</div>`;
+      }
+      function progress(n) {
+        return `<div class="progress">${["Capture", "Review", "Clarify", "Result"].map((s, i) => `<span class="${i === n ? "current" : ""}">0${i + 1} &nbsp; ${s}</span>`).join("")}</div>`;
+      }
+      function render() {
+        $("#nav").innerHTML = navs
+          .map(
+            ([p, t, i]) =>
+              `<button class="${page === p ? "active" : ""}" onclick="${p === "capture" ? "fresh()" : `go('${p}')`}">${icon(i)} ${t}</button>`,
+          )
+          .join("");
+        $("#crumb").textContent = {
+          home: "Overview",
+          capture: "New verification",
+          review: "Review details",
+          clarify: "Clarification",
+          result: "Result",
+          history: "History",
+          metrics: "Evaluation",
+          settings: "Settings & privacy",
+        }[page];
+        $("#app").innerHTML = {
+          home: home,
+          capture: capture,
+          review: review,
+          clarify: clarify,
+          result: result,
+          history: historyPage,
+          metrics: metrics,
+          settings: settings,
+        }[page]();
+      }
+      function home() {
+        return `<div class="hero"><div><div class="eyebrow">A smarter way to use voice</div><h1 style="margin-top:20px">Speak naturally.<br>Be <span>understood.</span></h1><p>Don't just hear what people say. Make sure you heard it right. Review important spoken details before they become actions.</p>${btn("Start verification " + icon("arrow"), "fresh()", "primary")}</div><div class="heroArt"><div class="ring"><div class="ring2"><div class="micBig">${icon("mic")}</div></div></div></div></div><section class="section"><div class="sectionHead"><h2>Clarity in three steps.</h2><span class="eyebrow muted">How it works</span></div><div class="grid">${[
+          [
+            "01 / CAPTURE",
+            "Speak in your language",
+            "Use your microphone or enter a transcript.",
+          ],
+          [
+            "02 / VERIFY",
+            "Check what matters",
+            "Review names, addresses, dates and other critical details.",
+          ],
+          [
+            "03 / TRUST",
+            "Confirm before use",
+            "Correct uncertain values and export user-confirmed information.",
+          ],
+        ]
+          .map(
+            (x) =>
+              `<div class="card"><div class="stepnum">${x[0]}</div><h3>${x[1]}</h3><p class="muted">${x[2]}</p></div>`,
+          )
+          .join(
+            "",
+          )}</div></section><section class="section"><div class="sectionHead"><h2>Recent activity</h2>${btn("View history", "go('history')")}</div><div class="card">${history.length ? history.slice(0, 3).map(historyRow).join("") : '<div class="empty">No verification sessions yet. Start with your own voice.</div>'}</div></section>`;
+      }
+      function capture() {
+        if (!session)
+          session = {
+            id: Date.now().toString(36),
+            original: "",
+            fields: [],
+            alts: [],
+            confidence: null,
+            source: "manual",
+            language: lang,
+            corrections: [],
+            created: new Date().toISOString(),
+          };
+        return `${progress(0)}<div class="sectionHead"><div><div class="eyebrow muted">New session</div><h2>Tell us what you mean.</h2></div></div><div class="split"><div class="card recordPanel ${recording ? "recording" : ""}" id="recordPanel"><span class="pill" id="recordStatus">Ready to listen</span><button class="micBig" id="micBtn" onclick="toggleVoice('main')" aria-label="Start or stop recording">${icon("mic")}</button>${wave()}<h3 id="recordTitle">Tap to start speaking</h3><p class="muted">Speak naturally. Use a quiet environment if possible.</p><div class="toolbar" style="margin-top:20px">${btn("Stop", "stopVoice()")}${btn("Cancel", "cancelVoice()")}</div><p id="voiceNotice" role="status" style="font-size:13px;margin-top:12px"></p><div id="audioBox">${audioUrl ? `<audio controls src="${audioUrl}"></audio>` : ""}</div></div><div class="card"><div class="eyebrow muted">Your words</div><h3>Recognized transcript</h3><label class="label" for="transcript">Editable input</label><textarea id="transcript" placeholder="Your speech appears here, or type an instruction." oninput="manualEdit(this.value)">${esc(session.original)}</textarea><p class="muted" style="font-size:12px">Tanglish uses Tamil recognition; mixed-language output varies by browser. Edit the transcript when needed.</p><div class="toolbar" style="margin-top:18px">${btn("Analyze details " + icon("arrow"), "analyze()", "primary")}${btn("Try labeled example", "example()")}</div></div></div><div class="notice section">Microphone access is optional. Browser speech recognition may send audio to its provider. Audio replay is temporary and raw recordings are not saved to history.</div>`;
+      }
+      function manualEdit(v) {
+        session.original = v;
+        session.source = "manual";
+        session.confidence = null;
+        session.alts = [];
+      }
+      function example() {
+        if (recording) stopVoice();
+        session.original =
+          "Send parcel to 24, Vasanth Nagar, Coimbatore on 15 June at 4 PM. Contact 9876543210.";
+        session.alts = [
+          "Send parcel to 24, Vasantha Nagar, Coimbatore on 15 June at 4 PM. Contact 9876543210.",
+        ];
+        session.confidence = 0.58;
+        session.source = "labeled example";
+        render();
+      }
+      async function toggleVoice(target) {
+        if (recording) {
+          stopVoice();
+          return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          toast("Speech recognition unavailable. Please type your input.");
+          return;
+        }
+        if (!window.isSecureContext) {
+          toast("Microphone use requires localhost or HTTPS.");
+          if ($("#voiceNotice"))
+            $("#voiceNotice").textContent =
+              "Open this page on localhost or an HTTPS address.";
+          return;
+        }
+        const thisEpoch = ++epoch;
+        let finalText = "",
+          alternatives = [],
+          conf = [];
+        recording = true;
+        $("#recordPanel")?.classList.add("recording");
+        if ($("#recordStatus"))
+          $("#recordStatus").textContent = "Connecting microphone";
+        if ($("#recordTitle"))
+          $("#recordTitle").textContent = "Please allow microphone access";
+        if ($("#voiceNotice"))
+          $("#voiceNotice").textContent = "Waiting for browser permission.";
+        if (
+          target === "main" &&
+          navigator.mediaDevices?.getUserMedia &&
+          window.MediaRecorder
+        ) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true,
+              },
+            });
+            if (thisEpoch !== epoch) {
+              stream.getTracks().forEach((t) => t.stop());
+              stream = null;
+              return;
+            }
+            startCaptureTelemetry();
+            let chunks = [];
+            recorder = new MediaRecorder(stream);
+            recorder.ondataavailable = (e) => {
+              if (e.data.size) chunks.push(e.data);
+            };
+            recorder.onstop = () => {
+              if (thisEpoch === epoch && chunks.length) {
+                if (audioUrl) URL.revokeObjectURL(audioUrl);
+                audioUrl = URL.createObjectURL(
+                  new Blob(chunks, {
+                    type: recorder?.mimeType || "audio/webm",
+                  }),
+                );
+                if ($("#audioBox"))
+                  $("#audioBox").innerHTML =
+                    `<audio controls src="${audioUrl}"></audio>`;
+              }
+            };
+            recorder.start(250);
+          } catch (e) {
+            recording = false;
+            let message =
+              e?.name === "NotAllowedError"
+                ? "Microphone permission denied. Allow it in browser settings."
+                : e?.name === "NotFoundError"
+                  ? "No microphone was found. Connect one and try again."
+                  : "Microphone could not be started.";
+            toast(message);
+            if ($("#recordStatus"))
+              $("#recordStatus").textContent = "Microphone unavailable";
+            if ($("#recordTitle"))
+              $("#recordTitle").textContent = "Tap to retry or type instead";
+            if ($("#voiceNotice")) $("#voiceNotice").textContent = message;
+            $("#recordPanel")?.classList.remove("recording");
+            if ($("#micBtn")) $("#micBtn").innerHTML = icon("mic");
+            return;
+          }
+        }
+
+        function createRecognition() {
+          if (!recording || thisEpoch !== epoch) return;
+          recognition = new SR();
+          recognition.lang = lang === "mix" ? "ta-IN" : lang;
+          recognition.interimResults = true;
+          recognition.continuous = false;
+          recognition.maxAlternatives = 3;
+          recognition.onstart = () => {
+            $("#recordPanel")?.classList.add("recording");
+            if ($("#recordStatus")) $("#recordStatus").textContent = "Listening";
+            if ($("#recordTitle"))
+              $("#recordTitle").textContent = "Listening to your voice";
+            if ($("#micBtn")) $("#micBtn").innerHTML = icon("stop");
+            if ($("#voiceNotice"))
+              $("#voiceNotice").textContent =
+                "Speak now. You can stop when finished.";
+          };
+          recognition.onresult = (e) => {
+            if (thisEpoch !== epoch) return;
+            let interim = "";
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+              let r = e.results[i];
+              if (r.isFinal) {
+                finalText += (finalText ? " " : "") + r[0].transcript;
+                conf.push(r[0].confidence);
+                for (let j = 1; j < r.length; j++)
+                  alternatives.push(r[j].transcript);
+              } else interim += r[0].transcript;
+            }
+            let val = (finalText + " " + interim).trim();
+            if (target === "main") {
+              session.original = val;
+              session.source = "browser speech";
+              session.alts = alternatives;
+              session.confidence = conf.length
+                ? conf.reduce((a, b) => a + b, 0) / conf.length
+                : null;
+              if ($("#transcript")) $("#transcript").value = val;
+            } else if ($("#answer")) $("#answer").value = val;
+          };
+          recognition.onerror = (e) => {
+            if (thisEpoch !== epoch) return;
+            let message =
+              e.error === "not-allowed"
+                ? "Microphone permission denied. Allow it in browser settings."
+                : e.error === "no-speech"
+                  ? "No speech detected. Try again or type instead."
+                  : e.error === "network"
+                    ? "Speech recognition network failed. Try again or type instead."
+                    : "Voice input interrupted: " + e.error + ".";
+            toast(message);
+            if ($("#voiceNotice")) $("#voiceNotice").textContent = message;
+            if (!["no-speech", "network"].includes(e.error))
+              finishRecording();
+          };
+          recognition.onend = () => {
+            if (!recording || thisEpoch !== epoch) return;
+            if (target === "main") {
+              clearTimeout(restartTimer);
+              restartTimer = setTimeout(createRecognition, 350);
+            } else {
+              finishRecording();
+            }
+          };
+          try {
+            recognition.start();
+          } catch (e) {
+            toast("Could not start voice recognition: " + e.message);
+            finishRecording();
+          }
+        }
+        createRecognition();
+      }
+      function startCaptureTelemetry() {
+        recordingStarted = Date.now();
+        clearInterval(recordingTimer);
+        recordingTimer = setInterval(() => {
+          let elapsed = Math.max(0, Math.floor((Date.now() - recordingStarted) / 1000));
+          let m = String(Math.floor(elapsed / 60)).padStart(2, "0");
+          let s = String(elapsed % 60).padStart(2, "0");
+          let status = $("#recordStatus");
+          if (status) status.textContent = "Listening · " + m + ":" + s;
+        }, 250);
+
+        if (window.AudioContext && stream) {
+          try {
+            let context = new AudioContext();
+            let source = context.createMediaStreamSource(stream);
+            analyser = context.createAnalyser();
+            analyser.fftSize = 128;
+            source.connect(analyser);
+            let data = new Uint8Array(analyser.frequencyBinCount);
+            let bars = $("#recordPanel")?.querySelectorAll(".wave i");
+            function animateLevel() {
+              if (!recording || !bars?.length) return;
+              analyser.getByteFrequencyData(data);
+              let average = data.reduce((sum, value) => sum + value, 0) / data.length;
+              bars.forEach((bar, i) => {
+                let level = 12 + Math.round((average / 255) * (18 + (i % 5) * 7));
+                bar.style.setProperty("--h", level + "px");
+              });
+              analyserFrame = requestAnimationFrame(animateLevel);
+            }
+            animateLevel();
+          } catch {}
+        }
+      }
+      function finishRecording() {
+        recording = false;
+        clearTimeout(restartTimer);
+        clearInterval(recordingTimer);
+        restartTimer = null;
+        recordingTimer = null;
+        recordingStarted = null;
+        if (analyserFrame) cancelAnimationFrame(analyserFrame);
+        analyserFrame = null;
+        analyser = null;
+        try {
+          recognition?.abort();
+        } catch {}
+        if (recorder?.state === "recording") recorder.stop();
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+        }
+        $("#recordPanel")?.classList.remove("recording");
+        if ($("#recordStatus")) $("#recordStatus").textContent = "Ready";
+        if ($("#recordTitle"))
+          $("#recordTitle").textContent = "Tap to start speaking";
+        if ($("#micBtn")) $("#micBtn").innerHTML = icon("mic");
+      }
+      function stopVoice() {
+        try {
+          recognition?.stop();
+        } catch {}
+        finishRecording();
+      }
+      function cancelVoice() {
+        epoch++;
+        try {
+          recognition?.abort();
+        } catch {}
+        finishRecording();
+        toast("Recording cancelled");
+      }
+      function extract(t) {
+        let fields = [],
+          occupied = [];
+        function add(type, value, start, importance = 0.95, invalid = false) {
+          value = value.trim();
+          if (
+            !value ||
+            occupied.some(([a, b]) => start < b && start + value.length > a)
+          )
+            return;
+          occupied.push([start, start + value.length]);
+          fields.push({
+            type,
+            value,
+            original: value,
+            start,
+            importance,
+            invalid,
+            status: "pending",
+            score: 0,
+            alternatives: [],
+          });
+        }
+        function scan(type, re, imp, invalid = () => false) {
+          for (let m of t.matchAll(re)) {
+            let v = m[1] || m[0],
+              s = m.index + m[0].indexOf(v);
+            add(type, v, s, imp, invalid(v));
+          }
+        }
+        scan("Phone number", /\b(?:\+91[ -]?)?[6-9]\d{9}\b/g, 1);
+        scan(
+          "Postal code",
+          /\b(?:pin(?:code)?|postal(?: code)?|postcode)?\s*([1-9]\d{5})\b/gi,
+          0.95,
+          (v) => !/^[1-9]\d{5}$/.test(v),
+        );
+        scan(
+          "City",
+          /\b(?:city\s*[:=]?\s*|in\s+)([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2})\b/gi,
+          0.9,
+        );
+        scan(
+          "Date",
+          /\b(\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+\d{4})?|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/gi,
+          1,
+          (v) => {
+            let n = parseInt(v);
+            return n < 1 || n > 31;
+          },
+        );
+        scan(
+          "Date",
+          /(\d{1,2}\s*(?:ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்))/gu,
+          1,
+          (v) => parseInt(v) > 31 || parseInt(v) < 1,
+        );
+        scan(
+          "Time",
+          /\b(\d{1,2}(?::\d{2})?\s*(?:AM|PM)|\d{1,2}:\d{2})\b/gi,
+          1,
+          (v) => {
+            let n = parseInt(v),
+              m = v.match(/:(\d+)/);
+            return n > (/am|pm/i.test(v) ? 12 : 23) || !!(m && +m[1] > 59);
+          },
+        );
+        scan("Time", /(\d{1,2}(?::\d{2})?\s*மணி)/gu, 1);
+        scan(
+          "Address",
+          /(?:\b(?:parcel|deliver|delivery|send|ship)\b[^.!?]*?\bto\s+|\baddress\s*[:=]\s*)([^.!?\n]+?)(?=\s+(?:on\s+\d|at\s+\d|contact\b|phone\b)|[.!?\n]|$)/gi,
+          1,
+        );
+        scan("Address", /(?:முகவரி\s*[:=]?\s*)([^.\n]+)/gu, 1);
+        scan(
+          "Locality",
+          /\b([A-Za-z]+(?:\s+[A-Za-z]+){0,2}\s+(?:Nagar|Street|Road|Colony|Avenue))\b/gi,
+          1,
+        );
+        scan(
+          "Person name",
+          /\b(?:name\s*(?:is|:)|(?:meet|contact|call|recipient)\s+)([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2}?)(?=\s+(?:at|on|tomorrow|today|in|for)\b|[,.;\n]|$)/gi,
+          0.9,
+        );
+        scan(
+          "Person name",
+          /(?:பெயர்\s*[:=]?\s*)([\u0B80-\u0BFF ]+?)(?=[,.\n]|$)/gu,
+          0.9,
+        );
+        scan(
+          "Reference number",
+          /\b(?:reference|order id|booking id|ref)\s*[:#]?\s*([A-Z0-9-]{3,})\b/gi,
+          1,
+        );
+        scan(
+          "Quantity",
+          /\b(\d+(?:\.\d+)?\s*(?:kg|kilograms?|grams?|litres?|liters?|pieces?|items?|units?|packets?|boxes?|dozen))\b/gi,
+          0.85,
+        );
+        scan(
+          "Quantity",
+          /(\d+(?:\.\d+)?\s*(?:கிலோ|லிட்டர்|பாக்கெட்|எண்ணிக்கை))/gu,
+          0.85,
+        );
+        scan(
+          "Amount",
+          /(?:₹\s*\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s*(?:rupees|rs\.?|INR)\b|\d+\s*ரூபாய்)/giu,
+          1,
+        );
+        scan("Number", /\b\d+\b/g, 0.7);
+        if (!fields.length) add("Spoken instruction", t, 0, 0.7);
+        return fields.sort((a, b) => a.start - b.start);
+      }
+      function analyze() {
+        if (recording) {
+          toast("Stop recording before analysis.");
+          return;
+        }
+        let t = $("#transcript").value.trim();
+        if (!t) {
+          toast("Enter or speak an instruction first.");
+          return;
+        }
+        session.original = t;
+        let fs = extract(t);
+        for (let f of fs) {
+          let U =
+            session.confidence === null
+              ? 0.5
+              : Math.max(0, Math.min(1, 1 - session.confidence));
+          let alternatives = [];
+          for (let alt of session.alts) {
+            let matches = extract(alt).filter((a) => a.type === f.type);
+            let comparable = matches.length === 1 ? matches[0] : null;
+            if (
+              comparable &&
+              comparable.value.toLowerCase() !== f.value.toLowerCase()
+            )
+              alternatives.push(comparable.value);
+          }
+          f.alternatives = [...new Set(alternatives)];
+          let A = f.alternatives.length ? 1 : 0,
+            X = f.invalid ? 1 : 0;
+          f.score = 0.35 * U + 0.3 * f.importance + 0.2 * A + 0.15 * X;
+          f.signals = { U, C: f.importance, A, X };
+          f.status =
+            f.score >= 0.65 || f.invalid
+              ? "asked_user"
+              : f.score >= 0.35
+                ? "needs_review"
+                : "pending";
+        }
+        session.fields = fs;
+        go("review");
+      }
+      function statusText(s) {
+        return (
+          {
+            pending: "Review",
+            needs_review: "Needs review",
+            asked_user: "Clarification needed",
+            user_confirmed: "User confirmed",
+            user_corrected: "User corrected",
+            unresolved: "Unresolved",
+          }[s] || s
+        );
+      }
+      function confirmed(f) {
+        return ["user_confirmed", "user_corrected"].includes(f.status);
+      }
+      function highlighted() {
+        let t = session.original,
+          html = "",
+          pos = 0;
+        for (let f of session.fields
+          .slice()
+          .sort((a, b) => a.start - b.start)) {
+          if (f.start < pos) continue;
+          html +=
+            esc(t.slice(pos, f.start)) + `<mark>${esc(f.original)}</mark>`;
+          pos = f.start + f.original.length;
+        }
+        return html + esc(t.slice(pos));
+      }
+      function review() {
+        let fs = session.fields,
+          n = fs.filter(confirmed).length;
+        return `${progress(1)}<div class="sectionHead"><div><div class="eyebrow muted">Critical detail verification engine</div><h2>Review what matters.</h2></div><span class="pill">${n} / ${fs.length} confirmed</span></div><div class="split"><div class="stack"><div class="card"><h3>Original transcript</h3><p class="transcript">${highlighted()}</p><div class="toolbar" style="margin-top:18px">${btn("Read aloud", "speakOriginal()")}${btn("Edit transcript", "go('capture')")}</div>${audioUrl ? `<audio controls src="${audioUrl}" style="margin-top:12px"></audio>` : ""}</div><div class="card"><h3>How priority is calculated</h3><p class="muted">35% recognition uncertainty, 30% criticality, 20% alternative disagreement, 15% context checks.</p><p class="muted">Priority is a heuristic, not a probability of error. ${session.confidence === null ? "No confidence available; neutral uncertainty is used." : "Utterance-level confidence is used, not word-level confidence."}</p></div></div><div class="card"><h3>Extracted details</h3>${fs.map((f, i) => `<div class="field"><div class="fieldTop"><b>${esc(f.type)}</b><span class="pill ${confirmed(f) ? "" : "alert"}">${statusText(f.status)}</span></div><label class="label" for="field-${i}">Value</label><input id="field-${i}" type="text" value="${esc(f.value)}" oninput="editField(${i},this.value)"><small>Review priority: ${Math.round(f.score * 100)} / 100${f.invalid ? " · Invalid format suspected" : ""}</small><div class="toolbar">${btn("Confirm", `confirmField(${i})`)}${btn("Clarify / correct", `openClarify(${i})`)}${btn("Unresolved", `skipField(${i})`)}${btn("Remove", `removeField(${i})`)}</div></div>`).join("")}<div class="toolbar" style="margin-top:10px">${btn("Add detail", "addField()")}</div><div class="toolbar" style="margin-top:18px">${btn("Review next detail", "nextDetail()", "primary")}${btn("Finish review", "finishReview()")}</div></div></div>`;
+      }
+      function confirmField(i) {
+        let f = session.fields[i];
+        if (f.invalid && !confirmed(f)) {
+          openClarify(i);
+          return;
+        }
+        f.status = f.value === f.original ? "user_confirmed" : "user_corrected";
+        render();
+      }
+      function editField(i, value) {
+        let f = session.fields[i];
+        f.value = value;
+        f.status = "needs_review";
+        if (value !== f.original) f.status = "user_corrected";
+      }
+      function removeField(i) {
+        session.fields.splice(i, 1);
+        render();
+      }
+      function addField() {
+        let type = prompt("Detail type (for example: City, Postal code, Reference number)");
+        if (!type) return;
+        let value = prompt("Value");
+        if (value === null) return;
+        session.fields.push({
+          type: type.trim() || "Additional detail",
+          value: value.trim(),
+          original: value.trim(),
+          start: session.original.length,
+          importance: 0.8,
+          invalid: false,
+          status: value.trim() ? "needs_review" : "unresolved",
+          score: 0.5,
+          alternatives: [],
+        });
+        render();
+      }
+      function skipField(i) {
+        session.fields[i].status = "unresolved";
+        render();
+      }
+      function nextDetail() {
+        let i = session.fields.findIndex(
+          (f) => !confirmed(f) && f.status !== "unresolved",
+        );
+        if (i === -1) finishReview();
+        else openClarify(i);
+      }
+      function question(f) {
+        if (lang === "ta-IN")
+          return `${f.type}: ${f.value}. சரியான தகவலை சொல்லுங்கள் அல்லது உள்ளிடுங்கள்.`;
+        if (lang === "mix")
+          return `${f.type}: ${f.value}. Correct-a sollunga, illana type pannunga.`;
+        return `Can you confirm the correct ${f.type.toLowerCase()}? ${f.invalid ? "The recognized format may be invalid." : "We recognized “" + f.value + "”."}`;
+      }
+      function openClarify(i) {
+        clarifyIndex = i;
+        go("clarify");
+      }
+      function clarify() {
+        let f = session.fields[clarifyIndex];
+        return `${progress(2)}<div class="sectionHead"><div><div class="eyebrow muted">Focused clarification</div><h2>Let's make sure.</h2></div><span class="pill">Detail ${clarifyIndex + 1} of ${session.fields.length}</span></div><div class="split"><div class="card"><span class="pill alert">${esc(f.type)}</span><h2 style="margin:18px 0">${esc(question(f))}</h2>${btn("Listen to question", "speakQuestion()")}<div class="field"><small>Recognized value</small><p style="font-size:23px">${esc(f.value)}</p></div>${f.alternatives.length ? `<h3>Recognition alternatives</h3><div class="stack" style="margin-top:10px">${f.alternatives.map((a, j) => btn(esc(a), `chooseAlternative(${j})`)).join("")}</div>` : '<p class="muted">No reliable alternative available. Repeat or spell the correct value.</p>'}</div><div class="card"><h3>Your confirmation</h3><label class="label" for="answer">Correct value</label><input id="answer" type="text" value="${esc(f.value)}"><div class="toolbar" style="margin-top:12px">${btn(icon("mic") + " Speak again", "toggleVoice('answer')")}${btn("Stop", "stopVoice()")}</div><div class="toolbar" style="margin-top:25px">${btn("Confirm value", "resolve()", "primary")}${btn("Cannot confirm", "resolveSkip()")}${btn("Back", "go('review')")}</div><p class="muted" style="margin-top:15px">Nothing is silently corrected. Your explicit confirmation is required.</p></div></div>`;
+      }
+      function chooseAlternative(i) {
+        $("#answer").value = session.fields[clarifyIndex].alternatives[i];
+      }
+      function resolve() {
+        if (recording) {
+          toast("Stop speaking before confirming.");
+          return;
+        }
+        let v = $("#answer").value.trim();
+        if (!v) {
+          toast("Enter the correct value.");
+          return;
+        }
+        let f = session.fields[clarifyIndex];
+        let parsed = extract(v).find((x) => x.type === f.type);
+        if (parsed?.invalid) {
+          toast(
+            "The value still appears invalid. Correct it or mark unresolved.",
+          );
+          return;
+        }
+        f.value = v;
+        f.status = v === f.original ? "user_confirmed" : "user_corrected";
+        if (v !== f.original) {
+          if (!session.corrections) session.corrections = [];
+          session.corrections.push({
+            type: f.type,
+            before: f.original,
+            after: v,
+            at: new Date().toISOString(),
+          });
+        }
+        go("review");
+      }
+      function resolveSkip() {
+        session.fields[clarifyIndex].status = "unresolved";
+        go("review");
+      }
+      function speak(t) {
+        if (!window.speechSynthesis) {
+          toast("Text-to-speech unavailable");
+          return;
+        }
+        speechSynthesis.cancel();
+        let u = new SpeechSynthesisUtterance(t);
+        u.lang = lang === "ta-IN" ? "ta-IN" : "en-IN";
+        speechSynthesis.speak(u);
+      }
+      function speakOriginal() {
+        speak(session.original);
+      }
+      function speakQuestion() {
+        speak(question(session.fields[clarifyIndex]));
+      }
+      function finalText(s = session) {
+        let t = s.original;
+        for (let f of [...s.fields].sort((a, b) => b.start - a.start)) {
+          if (confirmed(f))
+            t =
+              t.slice(0, f.start) +
+              f.value +
+              t.slice(f.start + f.original.length);
+        }
+        return t;
+      }
+      function finishReview() {
+        if (
+          session.fields.some((f) => !confirmed(f) && f.status !== "unresolved")
+        ) {
+          toast("Confirm or mark each remaining detail unresolved.");
+          return;
+        }
+        session.completed = new Date().toISOString();
+        if (saveHistory) {
+          history = [
+            JSON.parse(JSON.stringify(session)),
+            ...history.filter((s) => s.id !== session.id),
+          ];
+          persist();
+        }
+        go("result");
+      }
+      function result() {
+        let n = session.fields.filter(confirmed).length,
+          all = n === session.fields.length;
+        let corrections = session.corrections?.length ? session.corrections : [];
+        return `${progress(3)}<div class="resultHero"><span class="pill ${all ? "" : "alert"}">${all ? "All extracted details user-confirmed" : "Contains unresolved details"}</span><h2>${all ? "Your words. Confirmed." : "Review complete, with unresolved details."}</h2><p class="muted">${n} of ${session.fields.length} extracted details confirmed by you. This is not independent verification against external sources.</p></div><div class="split"><div class="card"><h3>Final transcript</h3><p class="transcript" style="margin:15px 0">${esc(finalText())}</p><div class="toolbar">${btn("Copy result", "copyResult()", "primary")}${btn("Share", "shareResult()")}${btn("Download JSON", "exportResult()")}${btn("Print report", "printReport()")}${btn("Read aloud", "readResult()")}</div>${!all ? '<p class="notice" style="margin-top:15px">Unresolved values are included as unconfirmed. Do not rely on them without checking.</p>' : ""}</div><div class="card"><h3>Verification record</h3><p class="muted">Reference: ${esc(session.id)} · ${new Date(session.completed || session.created).toLocaleString()}</p>${session.fields.map((f) => `<div class="field"><div class="fieldTop"><b>${esc(f.type)}</b><span class="pill ${confirmed(f) ? "" : "alert"}">${statusText(f.status)}</span></div><p>${esc(f.value)}</p>${f.value !== f.original ? `<small>Originally: ${esc(f.original)}</small>` : ""}</div>`).join("")}${corrections.length ? `<h3 style="margin-top:18px">Correction history</h3>${corrections.map((c) => `<p class="muted">${esc(c.type)}: ${esc(c.before)} → ${esc(c.after)}</p>`).join("")}` : ""}</div></div><div class="toolbar section">${btn("Edit again", "go('review')")}${btn("New verification", "fresh()", "primary")}</div>`;
+      }
+      function exportText() {
+        return (
+          (session.fields.every(confirmed)
+            ? "User-confirmed extracted details"
+            : "Contains unresolved details") +
+          "\n" +
+          finalText() +
+          "\n\n" +
+          session.fields
+            .map((f) => `${f.type}: ${f.value} (${statusText(f.status)})`)
+            .join("\n")
+        );
+      }
+      async function copyResult() {
+        try {
+          await navigator.clipboard.writeText(exportText());
+          toast("Result copied");
+        } catch {
+          let x = document.createElement("textarea");
+          x.value = exportText();
+          document.body.append(x);
+          x.select();
+          let ok = document.execCommand("copy");
+          x.remove();
+          toast(
+            ok
+              ? "Result copied"
+              : "Copy unavailable; download the result instead",
+          );
+        }
+      }
+      async function shareResult() {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "ECHOCHECK result",
+              text: exportText(),
+            });
+          } catch (e) {
+            if (e.name !== "AbortError") toast("Sharing unavailable");
+          }
+        } else copyResult();
+      }
+      function readResult() {
+        speak(exportText());
+      }
+      function printReport() {
+        window.print();
+      }
+      function exportResult() {
+        let a = document.createElement("a"),
+          url = URL.createObjectURL(
+            new Blob(
+              [
+                JSON.stringify(
+                  { ...session, final_transcript: finalText() },
+                  null,
+                  2,
+                ),
+              ],
+              { type: "application/json" },
+            ),
+          );
+        a.href = url;
+        a.download = "echocheck-" + session.id + ".json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function historyRow(s) {
+        let confirmedCount = s.fields.filter(confirmed).length;
+        let status = confirmedCount === s.fields.length ? "confirmed" : "unresolved";
+        return `<div class="historyRow" data-status="${status}" data-search="${esc((s.original + " " + new Date(s.created).toLocaleString() + " " + s.source).toLowerCase())}"><div><b>${esc(s.original.slice(0, 85))}${s.original.length > 85 ? "…" : ""}</b><p class="muted">${new Date(s.created).toLocaleString()} · ${confirmedCount}/${s.fields.length} confirmed · ${esc(s.source)}</p></div><div class="toolbar">${btn("Open", `openHistory('${s.id}')`)}${btn("Delete", `deleteHistory('${s.id}')`)}</div></div>`;
+      }
+      function historyPage() {
+        return `<div class="sectionHead"><div><div class="eyebrow muted">On this device</div><h2>Verification history</h2></div>${btn("Export all", "exportHistory()")}${btn("New session", "fresh()", "primary")}</div><div class="card"><div class="toolbar" style="margin-bottom:14px"><label for="historySearch" class="muted" style="flex:1;min-width:180px">Search <input id="historySearch" type="text" placeholder="Transcript, date or source" oninput="filterHistory()" style="margin-left:8px;width:min(280px,70%)"></label><label for="historyStatus" class="muted">Status <select id="historyStatus" onchange="filterHistory()" style="margin-left:8px"><option value="all">All sessions</option><option value="confirmed">Fully confirmed</option><option value="unresolved">Has unresolved</option></select></label></div><p id="historyCount" class="muted" style="margin-bottom:10px" aria-live="polite">${history.length} saved session${history.length === 1 ? "" : "s"}</p>${history.length ? history.map(historyRow).join("") : '<div class="empty">No saved sessions.</div>'}<div id="historyEmpty" class="empty hidden">No sessions match your filters.</div></div>`;
+      }
+      function filterHistory() {
+        let query = ($("#historySearch")?.value || "").trim().toLowerCase();
+        let status = $("#historyStatus")?.value || "all";
+        let count = 0;
+        document.querySelectorAll("#app .historyRow").forEach((row) => {
+          let visible = (status === "all" || row.dataset.status === status) && (!query || row.dataset.search.includes(query));
+          row.classList.toggle("hidden", !visible);
+          if (visible) count++;
+        });
+        if ($("#historyCount")) $("#historyCount").textContent = count + " matching session" + (count === 1 ? "" : "s");
+        let empty = $("#historyEmpty");
+        if (empty) empty.classList.toggle("hidden", count > 0 || history.length === 0);
+      }
+      function exportHistory() {
+        if (!history.length) {
+          toast("No saved sessions to export.");
+          return;
+        }
+        let a = document.createElement("a"),
+          url = URL.createObjectURL(
+            new Blob([JSON.stringify(history, null, 2)], {
+              type: "application/json",
+            }),
+          );
+        a.href = url;
+        a.download = "echocheck-history-" + new Date().toISOString().slice(0, 10) + ".json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function openHistory(id) {
+        session = JSON.parse(JSON.stringify(history.find((s) => s.id === id)));
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = "";
+        go("result");
+      }
+      function deleteHistory(id) {
+        if (confirm("Delete this session from this device?")) {
+          history = history.filter((s) => s.id !== id);
+          persist();
+          render();
+        }
+      }
+      function metrics() {
+        let h = history.filter((s) => s.source !== "labeled example"),
+          f = h.flatMap((s) => s.fields),
+          n = f.filter(confirmed).length,
+          c = f.filter((x) => x.status === "user_corrected").length;
+        return `<div class="sectionHead"><div><div class="eyebrow muted">Actual local activity</div><h2>Evaluation workspace</h2></div></div><div class="grid">${[
+          [h.length, "Completed sessions"],
+          [n, "User-confirmed details"],
+          [c, "User corrections"],
+        ]
+          .map(
+            ([v, t]) =>
+              `<div class="card"><div class="stats">${v}</div><p>${t}</p></div>`,
+          )
+          .join(
+            "",
+          )}</div><div class="card section"><h3>Research evaluation calculator</h3><p class="muted">Enter measured counts from consented test recordings. Example sessions are excluded from activity totals. No benchmark data is invented.</p><div class="grid" style="margin-top:15px">${[
+          ["cda", "Correct critical fields", "Total critical fields"],
+          ["edr", "Errors detected", "Errors present"],
+          ["fcr", "Unnecessary questions", "Correct critical fields"],
+          ["csr", "Correctly resolved errors", "Errors flagged"],
+        ]
+          .map(
+            ([id, a, b]) =>
+              `<div class="card"><h3>${id.toUpperCase()}</h3><label class="label" for="${id}a">${a}</label><input id="${id}a" type="number" min="0" step="1" value="0" oninput="metric('${id}')" style="width:100%"><label class="label" for="${id}b">${b}</label><input id="${id}b" type="number" min="0" step="1" value="0" oninput="metric('${id}')" style="width:100%"><p class="stats" id="${id}out">—</p></div>`,
+          )
+          .join("")}</div></div>`;
+      }
+      function metric(id) {
+        let a = Number($("#" + id + "a").value),
+          b = Number($("#" + id + "b").value);
+        $("#" + id + "out").textContent =
+          b > 0 &&
+          a >= 0 &&
+          a <= b &&
+          Number.isInteger(a) &&
+          Number.isInteger(b)
+            ? ((a / b) * 100).toFixed(1) + "%"
+            : "—";
+      }
+      function settings() {
+        return `<div class="sectionHead"><div><div class="eyebrow muted">Your control</div><h2>Settings & privacy</h2></div></div><div class="card"><h3>Data preferences</h3><div class="settingsRow"><div><b>Save verification history</b><p class="muted">Store transcripts and confirmed details locally on this browser.</p></div><label class="checkline"><input type="checkbox" ${saveHistory ? "checked" : ""} onchange="saveHistory=this.checked;persist()">Enabled</label></div><div class="settingsRow"><div><b>Delete all saved history</b><p class="muted">Removes all locally stored verification sessions.</p></div>${btn("Clear history", "clearHistory()")}</div><div class="settingsRow"><div><b>Raw audio</b><p class="muted">Temporary in-memory replay only. Not persisted. Speech recognition may use browser-provider servers.</p></div><span class="pill">Not retained locally</span></div><div class="settingsRow"><div><b>Personal vocabulary notes</b><p class="muted">Local reference list only; browser speech model adaptation is not guaranteed.</p></div></div><div class="toolbar" style="margin:15px 0"><input id="vocabInput" type="text" placeholder="Add a name or local term" style="flex:1;min-width:150px">${btn("Add term", "addVocab()")}</div>${vocab.map((v, i) => `<div class="historyRow"><span>${esc(v)}</span>${btn("Remove", `removeVocab(${i})`)}</div>`).join("")}</div><div class="notice section">ECHOCHECK provides user-confirmed information, not external validation. No delivery, booking or payment is submitted automatically.</div>`;
+      }
+      function clearHistory() {
+        if (confirm("Permanently clear all locally saved sessions?")) {
+          history = [];
+          persist();
+          render();
+          toast("History cleared");
+        }
+      }
+      function addVocab() {
+        let v = $("#vocabInput").value.trim();
+        if (v && !vocab.includes(v)) {
+          vocab.push(v);
+          persist();
+          render();
+        }
+      }
+      function removeVocab(i) {
+        vocab.splice(i, 1);
+        persist();
+        render();
+      }
+      render();
+    </script>
+  </body>
+</html>
